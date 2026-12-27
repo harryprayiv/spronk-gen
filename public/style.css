@@ -1,0 +1,393 @@
+:root {
+  --ink: #1d1d2b;
+  --paper: #ffe9b8;
+  --card: #fffdf6;
+  --pick: #ffd23f;
+  --soft: #f1e3c0;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Quicksand", system-ui, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+  overscroll-behavior: none;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: minmax(0, 44%) minmax(0, 1fr);
+  gap: 16px;
+  height: 100vh;
+  height: 100dvh;
+  padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right))
+    max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+}
+
+.stage-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  min-width: 0;
+}
+
+.stage {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  background: var(--card);
+  border: 4px solid var(--ink);
+  border-radius: 28px;
+  box-shadow: 0 6px 0 var(--ink);
+  touch-action: none;
+}
+
+.pad {
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.stage[data-mode="turn"] .pad {
+  cursor: grab;
+}
+
+.panel {
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 4px 10px 0;
+}
+
+.group {
+  background: var(--card);
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  padding: 10px 12px 12px;
+}
+
+.group h2 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.row,
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.row + .row {
+  margin-top: 10px;
+}
+
+.row.tools,
+.row.end {
+  justify-content: center;
+}
+
+button,
+.btn {
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  min-width: 72px;
+  padding: 0 18px;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: none;
+  background: var(--card);
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 0 4px 0 var(--ink);
+}
+
+.btn:active,
+.thumb:active,
+.arrow:active,
+.size:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+
+.btn.on {
+  background: var(--pick);
+}
+
+.btn.big {
+  background: #ff70a6;
+}
+
+.btn.save {
+  background: #2ec4b6;
+}
+
+.swatch {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+}
+
+.swatch.on {
+  box-shadow: 0 0 0 4px var(--card), 0 0 0 8px var(--ink);
+}
+
+.size {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 48px;
+  padding: 0;
+  background: var(--card);
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 0 4px 0 var(--ink);
+}
+
+.size.on {
+  background: var(--pick);
+}
+
+.dot {
+  display: block;
+  background: var(--ink);
+  border-radius: 50%;
+}
+
+.thumb {
+  width: 84px;
+  height: 60px;
+  padding: 4px;
+  background: var(--soft);
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 0 4px 0 var(--ink);
+}
+
+.thumb.on {
+  background: var(--pick);
+}
+
+.thumb-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.arrow {
+  width: 44px;
+  height: 60px;
+  padding: 0 0 6px;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+  background: var(--card);
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 0 4px 0 var(--ink);
+}
+
+.row.paint {
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.swatch.small,
+.chip {
+  width: 34px;
+  height: 34px;
+}
+
+.swatch.small.on,
+.chip.on {
+  box-shadow: 0 0 0 3px var(--card), 0 0 0 6px var(--ink);
+}
+
+.chip,
+.pick {
+  padding: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: -1px -1px 0 var(--ink), 1px -1px 0 var(--ink), -1px 1px 0 var(--ink), 1px 1px 0 var(--ink);
+  border: 3px solid var(--ink);
+}
+
+.chip {
+  border-radius: 10px;
+}
+
+/* The round button that shows a part's colour and opens its choices. */
+.pick {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  box-shadow: 0 4px 0 var(--ink);
+}
+
+.pick::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 16px;
+  height: 16px;
+  background: var(--card);
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+}
+
+.pick.on::after {
+  background: var(--pick);
+}
+
+.row.worn {
+  margin-top: 10px;
+}
+
+.row.worn:empty {
+  display: none;
+}
+
+.worn-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.shaper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.shaper.off {
+  display: none;
+}
+
+.shape-pad {
+  flex: 0 0 auto;
+  width: 264px;
+  height: 220px;
+  background: var(--card);
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  touch-action: none;
+}
+
+.file {
+  display: none;
+}
+
+.shaper-side {
+  flex: 1 1 200px;
+}
+
+.shaper-side p {
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+
+.size {
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.count {
+  min-width: 28px;
+  font-size: 22px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(29, 29, 43, 0.6);
+}
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  max-height: 100%;
+  padding: 16px;
+  background: var(--card);
+  border: 4px solid var(--ink);
+  border-radius: 24px;
+}
+
+.sheet p {
+  margin: 0;
+  font-size: 15px;
+  text-align: center;
+}
+
+.shot {
+  flex: 0 1 auto;
+  min-height: 0;
+  max-width: 100%;
+  max-height: 60vh;
+  object-fit: contain;
+  background: repeating-conic-gradient(#eadfc4 0% 25%, #fffdf6 0% 50%) 0 0 / 24px 24px;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  -webkit-touch-callout: default;
+  -webkit-user-select: auto;
+  user-select: auto;
+}
+
+@media (orientation: portrait), (max-width: 720px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 52%) minmax(0, 1fr);
+  }
+
+  .panel {
+    padding-right: 0;
+  }
+}

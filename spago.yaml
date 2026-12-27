@@ -1,0 +1,33 @@
+package:
+  name: spronk-gen
+  dependencies:
+    - arrays
+    - canvas
+    - deku
+    - effect
+    - either
+    - foldable-traversable
+    - foreign
+    - hyrule
+    - integers
+    - js-uri
+    - maybe
+    - numbers
+    - prelude
+    - random
+    - strings
+    - transformers
+    - tuples
+    - web-dom
+    - web-events
+    - web-file
+    - web-html
+    - web-uievents
+  bundle:
+    module: Main
+    platform: browser
+    outfile: public/app.js
+workspace:
+  packageSet:
+    registry: 88.0.1
+  extraPackages: {}
