@@ -4,6 +4,15 @@ A touch friendly character maker. The figure is a sphere on a truncated cone. Yo
 
 Everything is PureScript with Deku and Hyrule. There are no JavaScript source files in this repository and no backend. The build output is a static folder.
 
+
+# Randomly Generated Spronkis
+
+![Spronki 01](public/spronk01.png)
+![Spronki 02](public/spronk02.png)
+![Spronki 03](public/spronk03.png)
+![Spronki 04](public/spronk04.png)
+
+
 ## Layout
 
 `src/Main.purs` mounts the app. `src/Spronk/Svg.purs` is a small pure SVG tree with two renderers, one to Deku nodes for the live view and one to a string for the exported file. `src/Spronk/Geometry.purs` holds the projection between screen points and surface points. `src/Spronk/Parts.purs` is the catalogue of eyes, mouths, toppers and colours. `src/Spronk/Model.purs` holds the state, the actions and the pure update function. `src/Spronk/Render.purs` turns a design into SVG. `src/Spronk/View.purs` is the Deku interface. `public/` holds the static page, the stylesheet, the web manifest and the icons.
